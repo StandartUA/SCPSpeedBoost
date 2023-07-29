@@ -1,15 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Net.NetworkInformation;
-using System.Text;
-using System.Threading.Tasks;
+using System;
 using Exiled.API.Features;
-using Exiled.Events.Handlers;
-using ServerEv = Exiled.Events.Handlers.Server;
 using PlayerEv = Exiled.Events.Handlers.Player;
-using Exiled.CustomItems.API.Features;
-using Exiled.CustomRoles.API.Features;
 
 namespace SCPSpeedBoost
 {
@@ -17,7 +8,7 @@ namespace SCPSpeedBoost
     {
         public override string Name => "SCP Speed Boost";
         public override string Author => "TtroubleTT";
-        public override Version Version => new Version(1, 0, 1);
+        public override Version Version => new Version(2, 0, 0);
         public static Plugin plugin;
 
         public override void OnEnabled()
