@@ -1,16 +1,20 @@
-using Exiled.Events.EventArgs.Player;
+using CustomPlayerEffects;
+using LabApi.Events.Arguments.PlayerEvents;
 using MEC;
 
 namespace SCPSpeedBoost
 {
-    // Event Handler class where all the events that are called are stored
-    public static class EventHandlers
-    {
-        public static void ChangingRole(ChangingRoleEventArgs ev)
-        {
-            if (!Plugin.plugin.Config.SpeedBoost.TryGetValue(ev.NewRole, out byte speedBoost)) return;
-            if (speedBoost <= 0) return;
-            Timing.CallDelayed(2f, () => Methods.AddEffect(ev.Player, speedBoost));
-        }
-    }
+	// Event Handler class where all the events that are called are stored
+	public class EventHandlers
+	{
+		public void ChangedRole(PlayerChangedRoleEventArgs ev)
+		{
+			if (!SCPSpeedBoost.plugin.Config.SpeedBoost.TryGetValue(ev.NewRole.RoleTypeId, out byte speedBoost)) return;
+			if (speedBoost <= 0) return;
+			Timing.CallDelayed(2f, () =>
+			{
+				ev.Player.EnableEffect<MovementBoost>(speedBoost);
+			});
+		}
+	}
 }

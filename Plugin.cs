@@ -1,29 +1,32 @@
 using System;
+using LabApi.Loader.Features.Plugins;
 
 namespace SCPSpeedBoost
 {
-    public class Plugin : Plugin<Config>
-    {
-        public override string Name => "SCP Speed Boost";
-        public override string Author => "TtroubleTT";
-        public override Version Version => new Version(2, 0, 0);
-        public static Plugin plugin { get; private set; }
+	public class SCPSpeedBoost : Plugin<Config>
+	{
+		public override string Name => "SCP Speed Boost";
+		public override string Author => "TtroubleTT & TiBarification";
+		public override Version Version => new Version(3, 0, 0);
+		public static SCPSpeedBoost plugin { get; private set; }
 
-        public override void OnEnabled()
-        {
-            plugin = this;
-            PlayerEv.ChangingRole += EventHandlers.ChangingRole;
+		public override string Description => "This plugin gives SCPs a speed boost when they spawn in as their respective roles.";
 
+		public override Version RequiredApiVersion => new Version(1, 0, 0, 0);
 
-            base.OnEnabled();
-        }
+		EventHandlers eventHandlers;
 
-		public override void OnDisabled()
-        {
-            plugin = null;
-            PlayerEv.ChangingRole -= EventHandlers.ChangingRole;
+		public override void Enable()
+		{
+			plugin = this;
+			eventHandlers = new EventHandlers();
+			LabApi.Events.Handlers.PlayerEvents.ChangedRole += eventHandlers.ChangedRole;
+		}
 
-            base.OnDisabled();
-        }
-    }
+		public override void Disable()
+		{
+			plugin = null;
+			LabApi.Events.Handlers.PlayerEvents.ChangedRole -= eventHandlers.ChangedRole;
+		}
+	}
 }
