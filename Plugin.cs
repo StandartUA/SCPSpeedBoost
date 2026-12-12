@@ -1,4 +1,5 @@
 using System;
+using LabApi.Features;
 using LabApi.Loader.Features.Plugins;
 
 namespace SCPSpeedBoost
@@ -12,7 +13,7 @@ namespace SCPSpeedBoost
 
 		public override string Description => "This plugin gives SCPs a speed boost when they spawn in as their respective roles.";
 
-		public override Version RequiredApiVersion => new Version(1, 0, 0, 0);
+        public override System.Version RequiredApiVersion => new Version(LabApiProperties.CompiledVersion);
 
 		EventHandlers eventHandlers;
 
